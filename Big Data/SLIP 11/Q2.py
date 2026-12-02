@@ -5,17 +5,13 @@ from mrjob.job import MRJob
 
 class MRCustomerOrders(MRJob):
     def mapper(self, key, line):
-        (customerID, productID, amount) = line.split(",")
+        (customerId, productId, amount) = line.split(",")
 
-        yield customerID, float(amount)
+        yield customerId, float(amount)
 
-    def reducer(self, customerID, amounts):
-        total = 0
+    def reducer(self, customerId, amounts):
+        total = sum(amounts)
 
-        for amount in amounts:
-            total += amount
-
-        yield customerID, total
-
+        yield customerId, total
 if __name__ == '__main__':
     MRCustomerOrders.run()

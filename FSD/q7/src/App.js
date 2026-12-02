@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 function App() {
@@ -6,7 +5,7 @@ function App() {
   const [task, setTask] = useState('');
   const [tasks, setTasks] = useState([]);
 
-  const addTask = () => {
+  const addTask = () => { 
 
     if (task.trim() !== '') {
       setTasks([...tasks, task]);

@@ -9,10 +9,7 @@ class MRMoviesPerUser(MRJob):
         yield userID, 1
 
     def reducer(self, userID, counts):
-        total = 0
-
-        for count in counts:
-            total += count
+        total = sum(counts)
 
         yield userID, total
 

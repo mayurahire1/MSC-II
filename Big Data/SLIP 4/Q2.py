@@ -1,6 +1,5 @@
 # Consider the Friends Data set. Write a Map Reduce program to find number of friends per user.
 
-
 from mrjob.job import MRJob
 
 class MRFriendsCounter(MRJob):
@@ -9,11 +8,8 @@ class MRFriendsCounter(MRJob):
 
         yield userID, int(friends)
 
-    def reducer(self, userID, friends_values):
-        total = 0
-
-        for friends in friends_values:
-            total += friends
+    def reducer(self, userID, friends):
+        total = sum(friends)
 
         yield userID, total
 

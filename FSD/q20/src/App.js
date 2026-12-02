@@ -66,7 +66,7 @@ function User() {
 
       <br />
 
-      <Link to="/">Go Home</Link>
+      {/* <Link to="/Home/user">Go Home</Link> */}
     </div>
   );
 }

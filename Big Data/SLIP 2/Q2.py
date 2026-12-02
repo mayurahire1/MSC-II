@@ -8,11 +8,7 @@ class MRRatingCounter(MRJob):
         yield rating, 1
 
     def reducer(self, rating, counts):
-        total = 0
-
-        for count in counts:
-            total += count
-
+        total = sum(counts)
         yield rating, total
 
 if __name__ == '__main__':

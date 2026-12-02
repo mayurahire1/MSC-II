@@ -11,15 +11,10 @@ class MRRatingCounter(MRJob):
         yield userID, float(rating)
 
     def reducer(self, userID, ratings):
-        total = 0
-        count = 0
+        ratings = list(ratings)
 
-        for rating in ratings:
-            total += rating
-            count += 1
-
-        average = total / count
-        yield userID, average
+        yield userID, (sum(ratings)/ len(ratings))
 
 if __name__ == '__main__':
     MRRatingCounter.run()
+

@@ -12,7 +12,6 @@ df = pd.read_csv("crash.csv")
 
 print(df.head())
 
-print(df.columns)
 
 X = df[['age', 'speed']]
 y = df['fate']
@@ -27,7 +26,6 @@ model.fit(X_train, y_train)
 
 y_pred = model.predict(X_test)
 
-print("Predictions:", y_pred)
 
 print("Accuracy:", accuracy_score(y_test, y_pred))
 
@@ -37,8 +35,6 @@ new_data = pd.DataFrame({
 })
 
 predictions = model.predict(new_data)
-
-print("New Predictions:", predictions)
 
 if predictions == 1:
     print("Passenger Survived")

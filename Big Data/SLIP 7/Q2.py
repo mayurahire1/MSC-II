@@ -6,17 +6,13 @@ from mrjob.job import MRJob
 class MRWordCount(MRJob):
     def mapper(self, key, line):
         for word in line.split():
-            word = word.lower().strip(".,!?;:")
-            if word:
-                yield word, 1
+            word = word.lower()
+            yield word, 1
 
     def reducer(self, word, counts):
-        total = 0
+        total = sum(counts)
 
-        for count in counts:
-            total += count
-
-        yield word, total
+        yield "Word"+word, total
 
 if __name__ == '__main__':
     MRWordCount.run()

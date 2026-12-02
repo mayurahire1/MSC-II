@@ -8,14 +8,8 @@ class MRAverageMovieRating(MRJob):
         yield movieID, float(rating)
 
     def reducer(self, movieID, ratings):
-        total = 0
-        count = 0
-
-        for rating in ratings:
-            total += rating
-            count += 1
-
-        average = total / count
+        ratings = list(ratings)
+        average = sum(ratings)/len(ratings)
         yield movieID, average
 
 if __name__ == '__main__':

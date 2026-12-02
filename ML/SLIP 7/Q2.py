@@ -7,7 +7,6 @@
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score
 
@@ -21,14 +20,8 @@ X = df[['SepalLengthCm', 'SepalWidthCm',
 y = df['Species']
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y, test_size=0.2
 )
-
-sc = StandardScaler()
-
-X_train = sc.fit_transform(X_train)
-
-X_test = sc.transform(X_test)
 
 kernels = ['linear', 'poly', 'rbf', 'sigmoid']
 
@@ -43,18 +36,17 @@ for k in kernels:
     print(k, "Accuracy:",
           accuracy_score(y_test, y_pred))
 
+
 model = SVC(kernel='linear')
 
 model.fit(X_train, y_train)
 
-new = pd.DataFrame(
-    [[5.1, 3.5, 1.4, 0.2]],
+new_data = pd.DataFrame(
+    [[3, 2.5, 3.4, 1]],
     columns=['SepalLengthCm', 'SepalWidthCm',
              'PetalLengthCm', 'PetalWidthCm']
 )
 
-new_scaled = sc.transform(new)
-
-result = model.predict(new_scaled)
+result = model.predict(new_data)
 
 print("Flower:", result[0])

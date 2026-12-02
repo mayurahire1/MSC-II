@@ -10,7 +10,7 @@ from sklearn.linear_model import LinearRegression
 
 df = pd.read_csv("position_sal.csv")
 
-df.columns = df.columns.str.strip()
+# df.columns = df.columns.str.strip()
 
 print(df.head())
 

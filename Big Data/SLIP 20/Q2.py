@@ -5,18 +5,11 @@ from mrjob.job import MRJob
 class MRMaxFriends(MRJob):
 
     def mapper(self, key, line):
-        (userID, name, age, friends) = line.split(",")
+        userID, name, age, friends = line.split(",")
         yield None, (int(friends), name)
 
     def reducer(self, key, values):
-        max_friends = 0
-        max_name = ""
-
-        for friends, name in values:
-            if friends > max_friends:
-                max_friends = friends
-                max_name = name
-
+        max_friends, max_name = max(values)
         yield max_name, max_friends
 
 if __name__ == '__main__':

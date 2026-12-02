@@ -10,9 +10,8 @@ class MRWordCount(MRJob):
 
     def mapper(self, key, line):
         for word in line.split():
-            word = word.lower().strip(".,!?;:")
-            if word:
-                yield word, 1
+            word = word.lower()
+            yield word, 1
 
     def reducer(self, word, counts):
         total = sum(counts)
